@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Monitor brightness and idle dimming
+Name[de]=Bildschirmhelligkeit und Abdunkeln bei Inaktivität
+Comment=Sets the monitor brightness and dims the monitors when there is no real input
+Comment[de]=Stellt die Bildschirmhelligkeit ein und dunkelt die Bildschirme ab, wenn keine echte Eingabe erfolgt
+Exec=/usr/lib/cinnamon-energy-extension/cinnamon-energy-daemon
+Icon=display-brightness-symbolic
+NoDisplay=true
+OnlyShowIn=X-Cinnamon;
+X-GNOME-Autostart-Phase=Applications
+X-GNOME-AutoRestart=true

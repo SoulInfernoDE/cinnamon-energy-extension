@@ -1,0 +1,17 @@
+Package: cinnamon-energy-extension
+Version: @VERSION@
+Architecture: all
+Maintainer: @MAINTAINER@
+Section: x11
+Priority: optional
+Depends: cinnamon (>= 6.0), python3, python3-gi, python3-xlib, python3-xapp, gir1.2-gtk-3.0, gir1.2-glib-2.0
+Description: Monitor brightness and idle dimming for the Cinnamon power settings
+ Adds a "Brightness" page to Power Management in the Cinnamon System Settings.
+ The brightness can be set for all monitors together or for each monitor
+ separately. Optionally the monitors are dimmed after a period without real
+ mouse or keyboard input and restored on the next real input; synthetic input
+ (xdotool, remote desktop) is ignored.
+ .
+ External monitors are controlled over DDC/CI, which changes the backlight and
+ lowers the power consumption. Monitors without DDC/CI fall back to software
+ (gamma) dimming.

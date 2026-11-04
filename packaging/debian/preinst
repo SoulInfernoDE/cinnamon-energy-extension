@@ -1,0 +1,7 @@
+#!/bin/sh
+set -e
+if [ "$1" = install ] || [ "$1" = upgrade ]; then
+    dpkg-divert --package cinnamon-energy-extension --rename \
+        --divert /usr/share/cinnamon/cinnamon-settings/modules/cs_power.py.distrib \
+        --add /usr/share/cinnamon/cinnamon-settings/modules/cs_power.py
+fi

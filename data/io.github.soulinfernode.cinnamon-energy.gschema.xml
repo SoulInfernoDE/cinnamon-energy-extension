@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="cinnamon-energy-extension">
+  <enum id="io.github.soulinfernode.cinnamon-energy.BrightnessMode">
+    <value nick="all" value="0"/>
+    <value nick="individual" value="1"/>
+  </enum>
+  <enum id="io.github.soulinfernode.cinnamon-energy.ControlMethod">
+    <value nick="auto" value="0"/>
+    <value nick="ddc" value="1"/>
+    <value nick="gamma" value="2"/>
+  </enum>
+
+  <schema id="io.github.soulinfernode.cinnamon-energy" path="/io/github/soulinfernode/cinnamon-energy/">
+    <key name="brightness-mode" enum="io.github.soulinfernode.cinnamon-energy.BrightnessMode">
+      <default>'individual'</default>
+      <summary>Brightness mode</summary>
+      <description>Whether one brightness value is used for all monitors or each monitor has its own value.</description>
+    </key>
+    <key name="brightness-all" type="i">
+      <range min="0" max="100"/>
+      <default>80</default>
+      <summary>Brightness of all monitors</summary>
+      <description>Brightness in percent used for every monitor when brightness-mode is 'all'.</description>
+    </key>
+    <key name="monitor-brightness" type="a{si}">
+      <default>{}</default>
+      <summary>Brightness per monitor</summary>
+      <description>Brightness in percent per monitor output name, used when brightness-mode is 'individual'.</description>
+    </key>
+    <key name="control-method" enum="io.github.soulinfernode.cinnamon-energy.ControlMethod">
+      <default>'auto'</default>
+      <summary>Brightness control method</summary>
+      <description>'ddc' changes the monitor backlight over DDC/CI (saves energy), 'gamma' only darkens the picture in software, 'auto' uses DDC/CI where available and gamma otherwise.</description>
+    </key>
+    <key name="idle-dim-enabled" type="b">
+      <default>false</default>
+      <summary>Dim monitors when there is no real input</summary>
+      <description>Dim the monitors after a period without real mouse (and optionally keyboard) input and restore the brightness on the next real input.</description>
+    </key>
+    <key name="idle-dim-time" type="i">
+      <range min="5" max="86400"/>
+      <default>120</default>
+      <summary>Inactivity time before dimming</summary>
+      <description>Seconds without real input before the monitors are dimmed.</description>
+    </key>
+    <key name="idle-dim-intensity" type="i">
+      <range min="5" max="100"/>
+      <default>60</default>
+      <summary>Dimming intensity</summary>
+      <description>How much the brightness is reduced while dimmed, in percent of the normal brightness.</description>
+    </key>
+    <key name="idle-dim-keyboard" type="b">
+      <default>true</default>
+      <summary>Keyboard input counts as activity</summary>
+      <description>If enabled, real key presses also prevent and end dimming. Otherwise only the mouse does. Synthetic input is always ignored.</description>
+    </key>
+    <key name="idle-dim-respect-inhibit" type="b">
+      <default>true</default>
+      <summary>Respect applications that inhibit idleness</summary>
+      <description>Do not dim while an application (for example a video player) inhibits the idle state.</description>
+    </key>
+    <key name="idle-dim-fade" type="b">
+      <default>true</default>
+      <summary>Fade out smoothly</summary>
+      <description>Fade the brightness down gradually instead of switching at once.</description>
+    </key>
+    <key name="idle-dim-excluded" type="as">
+      <default>[]</default>
+      <summary>Monitors that are never dimmed</summary>
+      <description>Output names of monitors that keep their brightness when there is no input.</description>
+    </key>
+  </schema>
+</schemalist>

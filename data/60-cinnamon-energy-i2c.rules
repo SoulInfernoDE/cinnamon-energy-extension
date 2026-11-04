@@ -1,0 +1,4 @@
+# Give the logged-in user access to the i2c buses of graphics adapters so the
+# monitor backlight can be controlled over DDC/CI (cinnamon-energy-extension).
+SUBSYSTEM=="i2c-dev", KERNEL=="i2c-[0-9]*", ATTRS{class}=="0x030000", TAG+="uaccess"
+SUBSYSTEM=="i2c-dev", KERNEL=="i2c-[0-9]*", ATTRS{class}=="0x038000", TAG+="uaccess"

@@ -1,0 +1,101 @@
+# Cinnamon Energy Extension
+
+[English](README.md)
+
+Inoffiziell, kein Projekt von Linux Mint.
+
+Ergänzt unter **Systemeinstellungen → Energieverwaltung** in Linux Mint Cinnamon den Reiter **Helligkeit**:
+
+- **Bildschirmhelligkeit** für alle Bildschirme gemeinsam oder für jeden Bildschirm einzeln (Schieberegler).
+- **Bei Inaktivität abdunkeln**: Nach einer wählbaren Zeit ohne *echte* Eingabe werden die Bildschirme
+  abgedunkelt (Stärke einstellbar) und bei der nächsten echten Mausbewegung, dem nächsten Klick oder –
+  optional – dem nächsten Tastendruck wiederhergestellt. Simulierte Eingaben (xdotool, Fernwartungsprogramme,
+  „Mouse Jiggler“ – alles, was über die XTEST-Geräte des X-Servers läuft) werden ignoriert.
+- Einzelne Bildschirme lassen sich vom Abdunkeln ausnehmen.
+- Anwendungen, die den Leerlauf verhindern (z. B. Videoplayer), verhindern auch das Abdunkeln (abschaltbar).
+
+Die Seite verwendet dieselben Bedienelemente wie die übrigen Cinnamon-Systemeinstellungen und folgt der Systemsprache.
+
+![Reiter Helligkeit in der Energieverwaltung](docs/screenshot.de.png)
+
+## Energie sparen
+
+Externe Bildschirme werden über **DDC/CI** gesteuert. Dabei ändert sich die Hintergrundbeleuchtung des
+Monitors, sein Stromverbrauch sinkt also tatsächlich. Monitore ohne DDC/CI-Unterstützung werden ersatzweise
+per **Software** (Gamma-Kurve) abgedunkelt: Das Bild wird dunkler, die Hintergrundbeleuchtung läuft aber mit
+voller Leistung weiter. Die Seite zeigt an, welche Methode jeder Bildschirm verwendet.
+
+Zeigt ein Bildschirm „Software-Abdunklung“, im Bildschirmmenü des Monitors *DDC/CI* einschalten und
+*Helligkeitsdienst starten* drücken oder neu anmelden.
+
+Eingebaute Laptop-Bildschirme bleiben der Helligkeitssteuerung von Cinnamon überlassen.
+
+## Voraussetzungen
+
+- Linux Mint 21/22 mit Cinnamon 6.x, **X11-Sitzung** (Wayland wird nicht unterstützt)
+- `python3-xlib`, `python3-xapp`, `python3-gi` (werden als Paketabhängigkeiten automatisch installiert)
+
+## Installation
+
+Die `.deb` aus dem [neuesten Release](https://github.com/SoulInfernoDE/cinnamon-energy-extension/releases/latest) herunterladen und installieren:
+
+```bash
+wget https://github.com/SoulInfernoDE/cinnamon-energy-extension/releases/download/v1.0.0/cinnamon-energy-extension_1.0.0_all.deb
+sudo apt install ./cinnamon-energy-extension_1.0.0_all.deb
+```
+
+Oder selbst bauen mit `make deb` (das Paket landet in `build/`).
+
+Danach ab- und wieder anmelden (startet den Helligkeitsdienst und übernimmt die i2c-Berechtigungen).
+
+Das Paket
+
+- installiert den Dienst nach `/usr/lib/cinnamon-energy-extension/` und startet ihn mit der Sitzung (`/etc/xdg/autostart`),
+- lenkt Cinnamons `cs_power.py` per `dpkg-divert` um und installiert einen kleinen Wrapper, der das Originalmodul
+  unverändert lädt und nur die neue Seite ergänzt – Cinnamon-Updates funktionieren weiter und überschreiben den Wrapper nicht,
+- installiert eine udev-Regel, die dem angemeldeten Benutzer Zugriff auf die i2c-Busse der Grafikkarten gibt (DDC/CI),
+  und lädt das Kernelmodul `i2c-dev`.
+
+## Deinstallation
+
+```bash
+sudo apt remove cinnamon-energy-extension
+```
+
+Die originale `cs_power.py` wird dabei automatisch wiederhergestellt.
+
+## Einstellungen
+
+Alle Einstellungen liegen in GSettings unter `io.github.soulinfernode.cinnamon-energy`:
+
+```bash
+gsettings list-recursively io.github.soulinfernode.cinnamon-energy
+```
+
+## Fehlersuche
+
+Den Dienst im Vordergrund mit Debug-Ausgabe starten:
+
+```bash
+pkill -f cinnamon-energy-daemon; /usr/lib/cinnamon-energy-extension/cinnamon-energy-daemon --debug
+```
+
+Prüfen, ob die i2c-Busse zugänglich sind (es muss eine ACL für den eigenen Benutzer erscheinen):
+
+```bash
+getfacl /dev/i2c-* 2>/dev/null | grep -B3 "user:$USER"
+```
+
+## Entwicklung
+
+```bash
+make            # Übersetzungen kompilieren
+make pot        # po/cinnamon-energy-extension.pot aktualisieren und in die .po-Dateien übernehmen
+make deb        # Paket bauen
+```
+
+Die Übersetzungen liegen in `po/`; Englisch ist Ausgangs- und Rückfallsprache.
+
+## Lizenz
+
+GPL-3.0-or-later, siehe [LICENSE](LICENSE).
