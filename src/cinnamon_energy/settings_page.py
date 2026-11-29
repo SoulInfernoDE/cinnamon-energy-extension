@@ -58,17 +58,24 @@ REASON_NO_REPLY = "no-reply"
 class State:
     """How a control state is presented. The text always says it, colour only adds to it."""
 
-    def __init__(self, css_class, color, badge, explanation):
+    def __init__(self, css_class, color, badge, explanation, hint=""):
         self.css_class = css_class
         self.color = color
         self.badge = badge
         self.explanation = explanation
+        self.hint = hint
 
 
 # Badge text is white on every badge colour (contrast of at least 4.5:1)
 STATES = {
     config.METHOD_DDC: State("energy-hardware", "#2e7d32", _("Hardware (DDC/CI)"),
-                             _("Controls the backlight of the monitor and saves energy.")),
+                             _("The monitor confirms the brightness. This normally changes its backlight "
+                               "and saves energy."),
+                             # Some monitors confirm every change, but HDR or a picture mode keeps the backlight
+                             # as it is. That cannot be read back, so the user has to look.
+                             _("If the picture does not get darker, HDR or the picture mode may lock the brightness "
+                               "although the monitor confirms the change. Switch HDR off or choose another mode "
+                               "in its on-screen menu, for example Energy Star.")),
     config.METHOD_GAMMA: State("energy-software", "#b35900", _("Software (gamma)"),
                                _("Only darkens the picture and saves no energy.")),
     config.STATE_ERROR: State("energy-error", "#c62828", _("Hardware not responding"),
@@ -547,10 +554,15 @@ class BrightnessPage:
         if not monitors:
             return GLib.markup_escape_text(_("No monitors found."))
         used = {monitor[2] for monitor in monitors}
-        return "\n".join(
-            "<span foreground='#ffffff' background='%s'> %s </span>  %s" %
-            (info.color, GLib.markup_escape_text(info.badge), GLib.markup_escape_text(info.explanation))
-            for state, info in STATES.items() if state in used)
+        lines = []
+        for state, info in STATES.items():
+            if state in used:
+                lines.append("<span foreground='#ffffff' background='%s'> %s </span>  %s" %
+                             (info.color, GLib.markup_escape_text(info.badge),
+                              GLib.markup_escape_text(info.explanation)))
+                if info.hint:
+                    lines.append("<small>%s</small>" % GLib.markup_escape_text(info.hint))
+        return "\n".join(lines)
 
     def set_monitor_value(self, name, value):
         values = dict(self.settings.get_value("monitor-brightness").unpack())
