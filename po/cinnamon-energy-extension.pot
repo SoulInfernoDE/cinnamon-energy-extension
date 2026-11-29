@@ -4,9 +4,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: cinnamon-energy-extension 1.0.0\n"
+"Project-Id-Version: cinnamon-energy-extension 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-04 01:18+0100\n"
+"POT-Creation-Date: 2026-11-29 16:02+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -75,136 +75,228 @@ msgstr ""
 msgid "Software only (gamma)"
 msgstr ""
 
-#: src/cinnamon_energy/settings_page.py:162
+#: src/cinnamon_energy/settings_page.py:70
+msgid "Hardware (DDC/CI)"
+msgstr ""
+
+#: src/cinnamon_energy/settings_page.py:71
+msgid "Controls the backlight of the monitor and saves energy."
+msgstr ""
+
+#: src/cinnamon_energy/settings_page.py:72
+msgid "Software (gamma)"
+msgstr ""
+
+#: src/cinnamon_energy/settings_page.py:73
+msgid "Only darkens the picture and saves no energy."
+msgstr ""
+
+#: src/cinnamon_energy/settings_page.py:74
+msgid "Hardware not responding"
+msgstr ""
+
+#: src/cinnamon_energy/settings_page.py:75
+msgid "The monitor cannot be adjusted at the moment."
+msgstr ""
+
+#: src/cinnamon_energy/settings_page.py:76
+msgid "Hardware ignored the change"
+msgstr ""
+
+#: src/cinnamon_energy/settings_page.py:77
+msgid "The monitor answers, but did not carry out the last brightness change."
+msgstr ""
+
+#: src/cinnamon_energy/settings_page.py:78
+msgid "Not adjustable"
+msgstr ""
+
+#: src/cinnamon_energy/settings_page.py:79
+msgid "The brightness cannot be changed with the selected control method."
+msgstr ""
+
+#: src/cinnamon_energy/settings_page.py:80
+msgid "State unknown"
+msgstr ""
+
+#: src/cinnamon_energy/settings_page.py:81
+msgid "It is not known how the monitor is controlled at the moment."
+msgstr ""
+
+#: src/cinnamon_energy/settings_page.py:85
+msgid "Software control was selected as the control method."
+msgstr ""
+
+#: src/cinnamon_energy/settings_page.py:86
+msgid ""
+"There is no access to the monitor connection (DDC/CI). Log out and back in "
+"if the extension was just installed."
+msgstr ""
+
+#: src/cinnamon_energy/settings_page.py:88
+msgid "The monitor does not identify itself, so DDC/CI cannot be used."
+msgstr ""
+
+#: src/cinnamon_energy/settings_page.py:89
+msgid ""
+"The monitor does not answer over DDC/CI. Enable DDC/CI in its on-screen menu."
+msgstr ""
+
+#: src/cinnamon_energy/settings_page.py:90
+msgid "The monitor no longer answers over DDC/CI. The service keeps trying."
+msgstr ""
+
+#: src/cinnamon_energy/settings_page.py:91
+msgid ""
+"Some picture modes (sRGB, HDR, dynamic contrast, eco) lock the brightness. "
+"Change the mode in its on-screen menu."
+msgstr ""
+
+#: src/cinnamon_energy/settings_page.py:93
+msgid ""
+"The monitor ignored an earlier change. Move the slider to see whether it "
+"follows again."
+msgstr ""
+
+#: src/cinnamon_energy/settings_page.py:94
+msgid "The monitor is being asked."
+msgstr ""
+
+#: src/cinnamon_energy/settings_page.py:95
+msgid "The graphics driver offers no software dimming for this connection."
+msgstr ""
+
+#: src/cinnamon_energy/settings_page.py:96
+msgid ""
+"Identical monitors cannot be told apart at the moment, so DDC/CI is not used."
+msgstr ""
+
+#: src/cinnamon_energy/settings_page.py:97
+msgid ""
+"It shows the same picture as a monitor that is controlled through its "
+"hardware."
+msgstr ""
+
+#: src/cinnamon_energy/settings_page.py:98
+msgid ""
+"An older version of the brightness service is still running. Log out and "
+"back in."
+msgstr ""
+
+#: src/cinnamon_energy/settings_page.py:99
+msgid "The brightness service does not reply."
+msgstr ""
+
+#: src/cinnamon_energy/settings_page.py:324
 msgid "Monitor brightness"
 msgstr ""
 
-#: src/cinnamon_energy/settings_page.py:163
+#: src/cinnamon_energy/settings_page.py:325
 msgid "Adjust brightness for"
 msgstr ""
 
-#: src/cinnamon_energy/settings_page.py:166
+#: src/cinnamon_energy/settings_page.py:328
 msgid "Brightness of all monitors"
 msgstr ""
 
-#: src/cinnamon_energy/settings_page.py:172
+#: src/cinnamon_energy/settings_page.py:334
 msgid "Control method"
 msgstr ""
 
-#: src/cinnamon_energy/settings_page.py:174
+#: src/cinnamon_energy/settings_page.py:336
 msgid ""
 "Only the monitor backlight (DDC/CI) reduces power consumption. Software "
 "dimming merely darkens the picture."
 msgstr ""
 
-#: src/cinnamon_energy/settings_page.py:182
+#: src/cinnamon_energy/settings_page.py:343
 msgid "Start brightness service"
 msgstr ""
 
-#: src/cinnamon_energy/settings_page.py:188
+#: src/cinnamon_energy/settings_page.py:349
+msgid "Detect monitors again"
+msgstr ""
+
+#: src/cinnamon_energy/settings_page.py:355
+msgid "Control per monitor"
+msgstr ""
+
+#: src/cinnamon_energy/settings_page.py:358
 msgid "Brightness per monitor"
 msgstr ""
 
-#: src/cinnamon_energy/settings_page.py:191
+#: src/cinnamon_energy/settings_page.py:361
 msgid "Dim when inactive"
 msgstr ""
 
-#: src/cinnamon_energy/settings_page.py:192
+#: src/cinnamon_energy/settings_page.py:362
 msgid ""
 "Dims the monitors when there is no real mouse or keyboard input and restores "
 "them on the next real input."
 msgstr ""
 
-#: src/cinnamon_energy/settings_page.py:194
+#: src/cinnamon_energy/settings_page.py:364
 msgid "Dim monitors when inactive"
 msgstr ""
 
-#: src/cinnamon_energy/settings_page.py:195
+#: src/cinnamon_energy/settings_page.py:365
 msgid "Dim after inactive for"
 msgstr ""
 
-#: src/cinnamon_energy/settings_page.py:199
+#: src/cinnamon_energy/settings_page.py:369
 msgid "Dimming intensity"
 msgstr ""
 
-#: src/cinnamon_energy/settings_page.py:201
+#: src/cinnamon_energy/settings_page.py:371
 msgid "Slight"
 msgstr ""
 
-#: src/cinnamon_energy/settings_page.py:201
+#: src/cinnamon_energy/settings_page.py:371
 msgid "Strong"
 msgstr ""
 
-#: src/cinnamon_energy/settings_page.py:206
+#: src/cinnamon_energy/settings_page.py:376
 msgid "Keyboard input also counts as activity"
 msgstr ""
 
-#: src/cinnamon_energy/settings_page.py:207
+#: src/cinnamon_energy/settings_page.py:377
 msgid ""
 "Synthetic input from tools such as xdotool or remote desktops is always "
 "ignored."
 msgstr ""
 
-#: src/cinnamon_energy/settings_page.py:210
+#: src/cinnamon_energy/settings_page.py:380
 msgid "Don't dim while an application prevents it"
 msgstr ""
 
-#: src/cinnamon_energy/settings_page.py:211
+#: src/cinnamon_energy/settings_page.py:381
 msgid "For example during video playback."
 msgstr ""
 
-#: src/cinnamon_energy/settings_page.py:214
+#: src/cinnamon_energy/settings_page.py:384
 msgid "Fade out smoothly"
 msgstr ""
 
-#: src/cinnamon_energy/settings_page.py:217
+#: src/cinnamon_energy/settings_page.py:387
 msgid "Monitors to dim"
 msgstr ""
 
-#: src/cinnamon_energy/settings_page.py:257
+#: src/cinnamon_energy/settings_page.py:421
+msgid "The monitors are being detected."
+msgstr ""
+
+#: src/cinnamon_energy/settings_page.py:546
 msgid "The brightness service is not running."
 msgstr ""
 
-#: src/cinnamon_energy/settings_page.py:270
-msgid "Monitor backlight (DDC/CI)"
-msgstr ""
-
-#: src/cinnamon_energy/settings_page.py:273
-msgid "Software dimming - no energy saving"
-msgstr ""
-
-#: src/cinnamon_energy/settings_page.py:276
-msgid "Not adjustable"
-msgstr ""
-
-#: src/cinnamon_energy/settings_page.py:298
-#, python-format
-msgid "Backlight control (saves energy): %s"
-msgstr ""
-
-#: src/cinnamon_energy/settings_page.py:300
-#, python-format
-msgid "Software dimming only (no energy saving): %s"
-msgstr ""
-
-#: src/cinnamon_energy/settings_page.py:302
-#, python-format
-msgid "Not adjustable: %s"
-msgstr ""
-
-#: src/cinnamon_energy/settings_page.py:304
-msgid ""
-"Tip: enable DDC/CI in the monitor's on-screen menu to control its backlight."
-msgstr ""
-
-#: src/cinnamon_energy/settings_page.py:306
+#: src/cinnamon_energy/settings_page.py:548
 msgid "No monitors found."
 msgstr ""
 
-#: src/cinnamon_energy/settings_page.py:342
+#: src/cinnamon_energy/settings_page.py:588
 msgid "Brightness"
 msgstr ""
 
-#: src/cinnamon_energy/settings_page.py:345
+#: src/cinnamon_energy/settings_page.py:591
 msgid "monitor, display, dim, idle, inactive, DDC"
 msgstr ""

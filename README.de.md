@@ -23,10 +23,25 @@ Die Seite verwendet dieselben Bedienelemente wie die übrigen Cinnamon-Systemein
 Externe Bildschirme werden über **DDC/CI** gesteuert. Dabei ändert sich die Hintergrundbeleuchtung des
 Monitors, sein Stromverbrauch sinkt also tatsächlich. Monitore ohne DDC/CI-Unterstützung werden ersatzweise
 per **Software** (Gamma-Kurve) abgedunkelt: Das Bild wird dunkler, die Hintergrundbeleuchtung läuft aber mit
-voller Leistung weiter. Die Seite zeigt an, welche Methode jeder Bildschirm verwendet.
+voller Leistung weiter.
 
-Zeigt ein Bildschirm „Software-Abdunklung“, im Bildschirmmenü des Monitors *DDC/CI* einschalten und
-*Helligkeitsdienst starten* drücken oder neu anmelden.
+Die Seite kennzeichnet jeden Bildschirm farbig danach, wie er **gerade** angesprochen wird:
+
+| Kennzeichnung | Farbe | Bedeutung |
+|---|---|---|
+| Hardware (DDC/CI) | grün | Steuert die Hintergrundbeleuchtung des Bildschirms und spart Energie. |
+| Software (Gamma) | orange | Macht nur das Bild dunkler und spart keine Energie. |
+| Hardware antwortet nicht | rot | Der Bildschirm antwortet im Moment nicht. Der Dienst versucht es weiter und stellt die Helligkeit innerhalb von etwa 30 Sekunden nach seiner Rückkehr wieder her. |
+| Hardware hat Änderung ignoriert | rot | Der Bildschirm antwortet, hat die letzte Helligkeitsänderung aber nicht ausgeführt. Manche Bildmodi (sRGB, HDR, dynamischer Kontrast, Eco) sperren sie. |
+| Nicht einstellbar | grau | Die Helligkeit lässt sich mit der gewählten Steuerungsart nicht ändern. |
+| Zustand unbekannt | grau | Der Bildschirm hat zuletzt nicht geantwortet oder eine frühere Änderung ignoriert, oder der Dienst antwortet nicht oder ist noch eine ältere Version. |
+
+Grün erscheint nur, wenn der Bildschirm in den letzten 15 Sekunden geantwortet hat: Jede Änderung wird zurückgelesen
+und verglichen, und die geöffnete Seite fragt die Bildschirme alle 10 Sekunden ab. Wird ein Bildschirm nicht über seine Hardware gesteuert, steht der
+Grund unter seinem Namen.
+
+Zeigt ein Bildschirm „Software (Gamma)“, obwohl er DDC/CI unterstützt, im Bildschirmmenü des Monitors *DDC/CI*
+einschalten und *Bildschirme neu erkennen* drücken.
 
 Eingebaute Laptop-Bildschirme bleiben der Helligkeitssteuerung von Cinnamon überlassen.
 
@@ -40,8 +55,8 @@ Eingebaute Laptop-Bildschirme bleiben der Helligkeitssteuerung von Cinnamon übe
 Die `.deb` aus dem [neuesten Release](https://github.com/SoulInfernoDE/cinnamon-energy-extension/releases/latest) herunterladen und installieren:
 
 ```bash
-wget https://github.com/SoulInfernoDE/cinnamon-energy-extension/releases/download/v1.0.0/cinnamon-energy-extension_1.0.0_all.deb
-sudo apt install ./cinnamon-energy-extension_1.0.0_all.deb
+wget https://github.com/SoulInfernoDE/cinnamon-energy-extension/releases/download/v1.1.0/cinnamon-energy-extension_1.1.0_all.deb
+sudo apt install ./cinnamon-energy-extension_1.1.0_all.deb
 ```
 
 Oder selbst bauen mit `make deb` (das Paket landet in `build/`).

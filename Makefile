@@ -1,7 +1,7 @@
 # Cinnamon Energy Extension
 
 NAME      := cinnamon-energy-extension
-VERSION   := 1.0.0
+VERSION   := 1.1.0
 DESTDIR   ?=
 PREFIX    ?= /usr
 LIBDIR    := $(PREFIX)/lib/$(NAME)

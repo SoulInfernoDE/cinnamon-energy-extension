@@ -5,6 +5,7 @@ import struct
 
 from gi.repository import GLib
 from Xlib import X, display as xdisplay
+from Xlib import error as xerror
 from Xlib.ext import randr, xinput
 from Xlib.ext.ge import GenericEventCode
 
@@ -41,10 +42,35 @@ class Output:
         self.display_name = edid_mod.display_name(edid, name)
 
 
+class QueuedEvents(GLib.Source):
+    """Dispatches events that arrived together with the reply to a request.
+
+    python-xlib puts those into its queue, where watching the socket for
+    readable data would never notice them.
+    """
+
+    def __init__(self, display):
+        super().__init__()
+        self.display = display
+
+    def prepare(self):
+        return bool(self.display.display.event_queue), -1
+
+    def check(self):
+        return bool(self.display.display.event_queue)
+
+    def dispatch(self, callback, args):
+        return callback(*args)
+
+    def finalize(self):
+        pass
+
+
 class X11Session:
     """Owns the X connection and dispatches its events from the GLib main loop."""
 
-    def __init__(self, on_activity, on_outputs_changed):
+    def __init__(self, on_activity, on_outputs_changed, on_connection_lost=lambda: None):
+        self.on_connection_lost = on_connection_lost
         self.on_activity = on_activity
         self.on_outputs_changed = on_outputs_changed
 
@@ -72,7 +98,11 @@ class X11Session:
         self.update_devices()
         self._apply_selection()
 
-        GLib.io_add_watch(self.display.fileno(), GLib.PRIORITY_DEFAULT, GLib.IO_IN, self._on_x_readable)
+        GLib.io_add_watch(self.display.fileno(), GLib.PRIORITY_DEFAULT,
+                          GLib.IO_IN | GLib.IO_HUP | GLib.IO_ERR | GLib.IO_NVAL, self._on_x_readable)
+        self._queued_events = QueuedEvents(self.display)
+        self._queued_events.set_callback(self._on_x_readable)
+        self._queued_events.attach(None)
         self.display.flush()
 
     # ---- input devices -------------------------------------------------
@@ -135,6 +165,11 @@ class X11Session:
                         self.update_devices()
                 elif type(event).__name__ in RANDR_EVENTS:
                     outputs_changed = True
+        except xerror.ConnectionClosedError:
+            log.error("Lost the connection to the X server")
+            self._queued_events.destroy()
+            self.on_connection_lost()
+            return False
         except Exception:
             log.exception("Error while reading X events")
 
@@ -158,6 +193,7 @@ class X11Session:
     # ---- outputs ---------------------------------------------------------
 
     def outputs(self):
+        """All connected outputs; crtc is 0 for those that are switched off."""
         result = []
         res = self.root.xrandr_get_screen_resources_current()
         try:
@@ -166,7 +202,7 @@ class X11Session:
             primary = 0
         for output in res.outputs:
             info = self.display.xrandr_get_output_info(output, res.config_timestamp)
-            if info.connection != randr.Connected or not info.crtc:
+            if info.connection != randr.Connected:
                 continue
             try:
                 prop = self.display.xrandr_get_output_property(output, self.edid_atom, X.AnyPropertyType, 0, 64)
@@ -194,6 +230,14 @@ class GammaControl:
     def _ramp(self, crtc):
         g = self.session.display.xrandr_get_crtc_gamma(crtc)
         return (list(g.red), list(g.green), list(g.blue))
+
+    def supported(self, crtc):
+        """False if the driver has no gamma ramp for this CRTC (software dimming has no effect)."""
+        try:
+            return self.session.display.xrandr_get_crtc_gamma_size(crtc).size > 1
+        except Exception as e:
+            log.warning("Reading gamma size of CRTC %d failed: %s", crtc, e)
+            return False
 
     def set_percent(self, crtc, percent):
         try:

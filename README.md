@@ -23,10 +23,23 @@ The page is built from the same widgets as the rest of Cinnamon's System Setting
 External monitors are controlled over **DDC/CI**. This changes the monitor's backlight and
 therefore really lowers its power consumption. Monitors that do not support DDC/CI fall back to
 **software dimming** (gamma ramp): the picture gets darker, but the backlight keeps running at full power.
-The page shows which method each monitor uses.
 
-If a monitor shows "Software dimming", enable *DDC/CI* in its on-screen menu and press
-*Start brightness service* or log in again.
+The page marks each monitor with a coloured label that says how it is controlled **right now**:
+
+| Label | Colour | Meaning |
+|---|---|---|
+| Hardware (DDC/CI) | green | Controls the backlight of the monitor and saves energy. |
+| Software (gamma) | orange | Only darkens the picture and saves no energy. |
+| Hardware not responding | red | The monitor does not answer at the moment. The service keeps trying and restores the brightness within about 30 seconds after it is back. |
+| Hardware ignored the change | red | The monitor answers, but did not carry out the last brightness change. Some picture modes (sRGB, HDR, dynamic contrast, eco) lock it. |
+| Not adjustable | grey | The brightness cannot be changed with the selected control method. |
+| State unknown | grey | The monitor has not answered recently or ignored an earlier change, or the service does not reply or is still an older version. |
+
+Green is only shown if the monitor has answered within the last 15 seconds: every change is read back and compared,
+and an open page asks the monitors every 10 seconds. If a monitor is not controlled through its hardware, the reason is shown below its name.
+
+If a monitor shows "Software (gamma)" although it supports DDC/CI, enable *DDC/CI* in its on-screen menu and
+press *Detect monitors again*.
 
 Built-in laptop panels are left to Cinnamon's own backlight control.
 
@@ -40,8 +53,8 @@ Built-in laptop panels are left to Cinnamon's own backlight control.
 Download the `.deb` from the [latest release](https://github.com/SoulInfernoDE/cinnamon-energy-extension/releases/latest) and install it:
 
 ```bash
-wget https://github.com/SoulInfernoDE/cinnamon-energy-extension/releases/download/v1.0.0/cinnamon-energy-extension_1.0.0_all.deb
-sudo apt install ./cinnamon-energy-extension_1.0.0_all.deb
+wget https://github.com/SoulInfernoDE/cinnamon-energy-extension/releases/download/v1.1.0/cinnamon-energy-extension_1.1.0_all.deb
+sudo apt install ./cinnamon-energy-extension_1.1.0_all.deb
 ```
 
 Or build it yourself with `make deb` (the package ends up in `build/`).
