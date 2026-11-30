@@ -1,6 +1,12 @@
-# Cinnamon Energy Extension
+<p align="center">
+  <img src="docs/logo.svg" width="128" alt="Logo der Cinnamon Energy Extension">
+</p>
 
-[English](README.md)
+<h1 align="center">Cinnamon Energy Extension</h1>
+
+<p align="center">
+  <a href="README.md">English</a> · <b>Deutsch</b>
+</p>
 
 Inoffiziell, kein Projekt von Linux Mint.
 
