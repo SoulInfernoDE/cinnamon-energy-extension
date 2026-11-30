@@ -1,8 +1,8 @@
+<h1 align="center">Cinnamon Energy Extension</h1>
+
 <p align="center">
   <img src="docs/logo.svg" width="128" alt="Cinnamon Energy Extension logo">
 </p>
-
-<h1 align="center">Cinnamon Energy Extension</h1>
 
 <p align="center">
   <b>English</b> · <a href="README.de.md">Deutsch</a>
